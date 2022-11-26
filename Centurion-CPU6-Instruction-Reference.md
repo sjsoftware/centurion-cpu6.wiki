@@ -1,6 +1,6 @@
-# Centurion CPU6 Instruction Reference
-
 This is WIP, the instructions are the EE200 instructions, with stylized additions for the CPU6. At some stage I will disassemble the assembler (!) and update with the official CPU6 instruction set.
+
+# Instruction Table
 
 | |0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
