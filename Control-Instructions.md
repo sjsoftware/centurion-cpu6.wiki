@@ -1,3 +1,5 @@
+There are 16 control instructions.
+
 ## HLT - Halt
 
 ## NOP - No Operation
