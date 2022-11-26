@@ -1,33 +1,6 @@
 There are 16 control instructions.
 
-## HLT - Halt
+| |0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|0|HLT|NOP|SF|RF|EI|DI|SL|RL|CL|RSR|RI||ELO|PCX|DLY|RSYS|
 
-## NOP - No Operation
-
-## SF - Set Fault
-
-## RF - Reset Fault
-
-## EI - Enable Interrupts
-
-## DI - Disable Interrupts
-
-## SL - Set Link
-
-## RL - Reset Link
-
-## CL - Complement Link
-
-## RSR - Return From Subroutine
-
-## RI - Return From Interrupt
-
-## ??? - Illegal Instruction
-
-## ELO - Enable Light On (ok not really, but it will flash the abort light)
-
-## PCX - Move PC To X
-
-## DLY - Delay By 4.5ms
-
-## RSYS - Return From System call
