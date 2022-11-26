@@ -30,4 +30,4 @@ There are 16 control instructions.
 
 ## DLY - Delay By 4.5ms
 
-## RSYS - Return From Sstem call
+## RSYS - Return From System call
