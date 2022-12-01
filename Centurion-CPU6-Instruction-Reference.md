@@ -1,4 +1,4 @@
-This is WIP, the instructions are the EE200 instructions, with stylized additions for the CPU6. At some stage I will disassemble the assembler (!) and update with the official CPU6 instruction set.
+This is WIP, the instructions are the EE200 instructions, with stylized additions for the CPU6. At some stage I will disassemble the assembler (too late, it's already been done [here](https://github.com/leepivonka/0Centurion/blob/main/SOFTERM/P/XAssm.4.asm)) and update with the official CPU6 instruction set.
 
 # Instruction Table
 
