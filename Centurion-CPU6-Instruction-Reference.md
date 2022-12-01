@@ -8,7 +8,7 @@ This is WIP, the instructions are the EE200 instructions, with stylized addition
 |1|BL|BNL|BF|BNF|BZ|BNZ|BM|BP|BGZ|BLE|BS1|BS2|BS3|BS4|[[BI]]|[[BCK]]|
 |2|[[INRB]]|[[DCRB]]|[[CLRB]]|[[IVRB]]|[[SRRB]]|[[SLRB]]|[[RRRB]]|[[RLRB]]|INAB|DCAB|CLAB|IVAB|SRAB|SLAB|[[Page Table]]|[[DMA]]|
 |3|[[INR]]/[[INC]]|[[DCR]]/[[DEC]]|[[CLR]]/[[CAD]]|[[IVR]]/[[IAD]]|[[SRR]]/[[SHR]]|[[SLR]]/[[SHL]]|[[RRR]]/[[RTR]]|[[RLR]]/[[RTL]]|INA|DCA|CLA|IVA|SRA|SLA|INX|DCX|
-|4|ADDB|SUBB|ANDB|ORIB|OREB|XFRB|[[Big Number]]|[[Memory Block]]|AABB|SABB|NABB|XAXB|XAYN|XABN|XAZB|XASB|
+|4|ADDB|SUBB|ANDB|ORIB|OREB|XFRB|[[Big Number]]|[[Memory Block]]|AABB|SABB|NABB|XAXB|XAYB|XABB|XAZB|XASB|
 |5|ADD|SUB|AND|ORI|ORE|XFR|[[EAO]]|[[DAO]]|AAB|SAB|NAB|XAX|XAY|XAB|XAZ|XAS|
 |6|LDX|LDX|LDX|LDX|LDX|LDX|[[SVC]]|[[Memory Block]]|STX|STX|STX|STX|STX|STX|[[LST]]|[[SST]]|
 |7||JMP|JMP|JMP|JMP|JMP|[[EPE]]|MUL|DIV|JSR|JSR|JSR|JSR|JSR|[[STK]]|[[POP]]|
