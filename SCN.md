@@ -1,10 +1,10 @@
-# STRNCTYPE - find the first occurrence of a character type in a string
+# SCN - (Scan) Find the first occurrence of a character type in a string
 
 
 
 | Selector | Opcode  | 1st Operand |2nd Operand | 3rd Operand |
 |----------|---------|-------------|------------|-------------|
-| 3        |         | Length - 1  | Memory     | Memory      |
+| 3        | SCN     | Length - 1  | Memory     | Memory      |
 
 
 
