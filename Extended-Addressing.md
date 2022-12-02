@@ -6,8 +6,18 @@ There are four extended addressing modes:
 
 ## Direct
 
+590/190
+
 ## Indexed Displacement
+
+594/194
 
 ## Indexed
 
+598/198
+
 ## Literal
+
+59c/19c
+
+Note 59c -> trap, can't do an literal/immediate if we don't know how long it is!
