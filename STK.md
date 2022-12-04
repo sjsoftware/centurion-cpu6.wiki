@@ -2,9 +2,19 @@
 
 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | 7 6 5 4 | 3 2 1 0 |
 | - | - | - | - | - | - | - | - | ------- | ------- |
-| 0 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | Byte Register | Count |
+| 0 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | Byte Register | Count - 1 |
 
-Push multiple 8 bit registers to the stack. Registers are pushed from last (highest) to first. If the stack pointer is pushed, it is the stack pointer before the operation starts.
+Push multiple 8 bit registers to the stack.
+
+The highest register is the byte register plus count - 1.
+
+Registers are pushed from last (highest) to first.
+
+If the stack pointer is pushed, it is the stack pointer before the operation starts.
+
+## Bugs
+
+This operation can overflow and wrap to begin pushing from register A if count is too high.
 
 ## Microcode
 
@@ -28,4 +38,8 @@ Push multiple 8 bit registers to the stack. Registers are pushed from last (high
     0     CRY0 r00 r04 RAM  B-1                   D D D      2cd cd (32)          LOAD.FLR                              READ.SWP    (29f)
     1     CRY0 r00 r06 PASS A+Q         COND SIGN P P D      0ce ce (31)                            DIR-                READ.SWP    (2cd)
 2cf 0     CRY0 r00 r07 PASS NOT.D                 D D P      2aa aa (55)                            DIR+       LOAD.RIR READ.CONST  (2cf)
+
+2a0 0     CRY0 r00 r00 PASS D                     P P P      000 00 (ff)                                       LOAD.RR  READ.ALO    (2a0)
+    1 RLO CRY0 r05 r00 PASS D.EQV.A               D D D      3fa fa (05)                            WRITE.RF   LOAD.RR  READ.AHI    (2a1)
+    1     CRY0 r00 r00 PASS A+Q                   D D D      100 00 (ff)                            WRITE.RF   LOAD.MAR READ.SWP    (3fa)
 ```
