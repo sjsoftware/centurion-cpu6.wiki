@@ -30,4 +30,16 @@ I think at some point this goes into interrupt handling code
     0     CRY0 r01 r01 LSH  A+B                   D D D      6e5 e5 (1a)                                                READ.SWP    (654) r01 = (r01 + r01) << 1
     0     CRY0 r00 r01 RAM  A.AND.B               D D D      6e9 e9 (16)                                                READ.SWP    (6e5) r01 &= r00
     0     CRY0 r01 r06 RAM  A.OR.B                D D D      100 00 (ff)                                                READ.SWP    (6e9) r06 |= r01
+
+;* interrupt level 15
+2ff 0     CRY0 r00 r13 PASS A+Q                   D D D      2fe fe (01)                            ABORT+              READ.SWP    (2ff)                        ;* abort
+    0     CRY0 r00 r09 RAM  NOT.D                 D D D      71e 1e (e1)                                       LOAD.RIR READ.CONST  (2fe)
+    0     CRY0 r00 r08 PASS A+Q                   D D D PUSH 48e 8e (71)                            RUN-                READ.SWP    (71e)
+    0     CRY0 r00 r00 RAM  NOT.D                 P P P      008 08 (f7)                                                READ.CONST  (71f)
+    0     CRY0 r00 r01 RAM  NOT.D                 P P D      00a 0a (f5)                                                READ.CONST  (720)
+    0     CRY0 r00 r00 PASS A+Q                   P P P      785 85 (7a) JSR DMA                                        READ.SWP    (72a)
+    0     CRY0 r00 r00 PASS D.AND.A               D D D      73d 3d (c2)          LOAD.FLR                              READ.MSR    (72b)
+    0     CRY0 r00 r00 PASS A+Q         COND !INT P P D      074 74 (8b)                                                READ.SWP    (73d)
+    0     CRY0 r00 r00 PASS A+Q                   D D D      714 14 (eb)                                                READ.SWP    (734)
+    0     CRY0 r00 r15 RAM  NOT.D                 P P P      0f0 f0 (0f)          LOAD.FLR          IACK+               READ.CONST  (714) BRT 715
 ```
