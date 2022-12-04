@@ -7,6 +7,7 @@
 
 ## Pseudocode
 
+```
 P <- PC
 r00 <- r06 >> 4 (map + abort on overflow)
 r02 <- CCR
@@ -17,7 +18,7 @@ CCR <- RR
 r06(high nibble) <- C(low byte/nibble)
 MAR <- P
 MAP <- r03
-
+```
 ## Microcode
 
 ```
