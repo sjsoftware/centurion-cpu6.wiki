@@ -4,13 +4,45 @@
 
 There are 16 ISA registers. These registers are duplicated for the 16 interrupt levels giving a total of 256 registers.
 
-The registers can be accessed in pairs for a 16 bit value.
+The registers can be accessed in pairs for a 16 bit value. These pairs are named A, B, X, Y, Z, S, C and P.
 
-For the [[MUL]] and [[DIV]] instruction, the registers can be accessed as a 32 bit word. The groups are A/B, X/Y, Z/C and S/P. If B, Y, C or P is provided as an operand to these instructions then only part of the result is stored.
+The 8 bit registers are AU, AL, BU, BL, XU, XL, YU, YL, SU, SL, CU, CL, PU and PL
 
-### Context Register
+For the [[MUL]] and [[DIV]] instruction, the registers can be grouped and accessed as a 32 bit word. The groups are A/B, X/Y, Z/C and S/P. If B, Y, C or P is provided as an operand to these instructions then only part of the result is stored, for MUL it is the low 16 bits, for DIV it is the quotient.
 
-Context Register goes here
+### A Register
+
+Accumulator. Certain operations have the A register as an implicit operand. Some memory operations which index the A register are optimised.
+
+### B Register
+
+Alternate Accumulator. Certain operations have the B register as an implicit operand.
+
+### X Register
+
+Index register. The X register holds the return address for [[JSR]] and [[SVC]] instructions.
+
+### Y Register
+
+### Z Register
+
+### S Register
+
+Stack Pointer.
+
+### C Register
+
+Context Register
+
+The context register at any level holds the condition codes and map register for each Interrupt Level. The context also provides the previous Interrupt Level so that the handlers can return correctly.
+
+| 15 14 13 12 | 11 10 9 8 | 7 | 6 | 5 | 4 | 3 | 2 1 0 |
+| ----------- | --------- | - | - | - | - | - | ----- |
+| Previous Level | Unknown  | V | M | F | L | Unknown | Map |
+
+### P register
+
+Saved PC. The P register holds the PC to be used when moving to a new interrupt level. It's also saved during some memory instructions (big number, memory block at least) as the address of the next instruction.
 
 ## CPU6 Hardware Registers
 
