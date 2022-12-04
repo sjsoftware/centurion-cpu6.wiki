@@ -14,7 +14,7 @@ If the stack pointer is pushed, it is the stack pointer before the operation sta
 
 ## Bugs
 
-This operation can overflow and wrap to begin pushing from register A if count is too high.
+This operation can overflow and wrap to push P following A.
 
 ## Microcode
 
