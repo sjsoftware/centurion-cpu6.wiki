@@ -4,7 +4,7 @@
 
 Halts the CPU6
 
-The `HLT` instruction will check the current interrupt level. If the interrupt level is zero, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt. If the interrupt level is not zero, then HLT is an illegal instruction and will trigger an illegal instruction trap.
+The `HLT` instruction will check the current interrupt level. If the interrupt level is zero, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt, or by toggling the `R` or `I` dip switches. If the interrupt level is not zero, then HLT is an illegal instruction and will trigger an illegal instruction trap (at interrupt level 15, this will also halt the CPU6).
 
 ## Bugs
 
