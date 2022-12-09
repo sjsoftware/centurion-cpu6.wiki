@@ -9,5 +9,5 @@ F - 0
 ## Microcode 
 
 ```
-119 LOAD.CCR(F=0), BRT SSS ;set condition code Fault, keep others
+119: LOAD.CCR(F=0), BRT SSS ;set condition code Fault, keep others
 ```
