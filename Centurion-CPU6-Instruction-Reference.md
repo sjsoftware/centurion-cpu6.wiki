@@ -5,7 +5,7 @@ This is WIP, the instructions are the EE200 instructions, with stylized addition
 | |0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 |**0**|[[HLT]]|[[NOP]]|[[SF]]|[[RF]]|[[EI]]|[[DI]]|[[SL]]|[[RL]]|[[CL]]|[[RSR]]|[[RI]]|[[Illegal]]|[[SYN]]|[[PCX]]|[[DLY]]|[[RSV]]|
-|**1**|BL|BNL|BF|BNF|BZ|BNZ|BM|BP|BGZ|BLE|BS1|BS2|BS3|BS4|[[BI]]|[[BCK]]|
+|**1**|[[BL]]|[[BNL]]|[[BF]]|[[BNF]]|[[BZ]]|[[BNZ]]|[[BM]]|[[BP]]|[[BGZ]]|[[BLE]]|[[BS1]]|[[BS2]]|[[BS3]]|[[BS4]]|[[BI]]|[[BCK]]|
 |**2**|[[INRB]]|[[DCRB]]|[[CLRB]]|[[IVRB]]|[[SRRB]]|[[SLRB]]|[[RRRB]]|[[RLRB]]|INAB|DCAB|CLAB|IVAB|SRAB|SLAB|[[Page Table]]|[[DMA]]|
 |**3**|[[INR]]/[[INC]]|[[DCR]]/[[DEC]]|[[CLR]]/[[CAD]]|[[IVR]]/[[IAD]]|[[SRR]]/[[SHR]]|[[SLR]]/[[SHL]]|[[RRR]]/[[RTR]]|[[RLR]]/[[RTL]]|INA|DCA|CLA|IVA|SRA|SLA|INX|DCX|
 |**4**|ADDB|SUBB|ANDB|ORIB|OREB|XFRB|[[Big Number]]|[[Memory Block]]|AABB|SABB|NABB|XAXB|XAYB|XABB|XAZB|XASB|
