@@ -9,5 +9,5 @@ F - 0
 ## Microcode 
 
 ```
-14f: LOAD.ST(F=0), BRT SSS ; reset condition code Fault, keep others. Jump to instruction loop.
+14f: ST(F=0), BRT SSS ; reset condition code Fault, keep others. Jump to instruction loop.
 ```
