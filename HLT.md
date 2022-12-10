@@ -4,7 +4,7 @@
 
 Halts the CPU6
 
-The `HLT` instruction will check the current interrupt level. If the interrupt level is 15, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt, or by toggling the `R` or `I` dip switches. If the interrupt level is zero, then HLT will trigger an [[abort trap]].
+The `HLT` instruction will check the current interrupt level. If the interrupt level is 15, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt, or by toggling the `R` or `I` dip switches. If the interrupt level is not 15, then HLT will trigger an [[abort trap]] with value 1.
 
 ## Bugs
 
