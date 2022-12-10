@@ -43,7 +43,7 @@ HLT when in Halt state does not appear to process timer interrupts.
      r02.AND.r00, LOAD.FLR                      ; R or I is set?
      TARGET=r02, READ.CLR, BRT(!ZERO) 689       ; Run or Interrupt?
      F=r01, TARGET=r00, LOAD.RIR, READ.SWP      ; Interrupt. r00 Interrupt level from dip switches
-     TARGET=r00, NOT.D.AND.r00, LOAD.ILR, READ.CONST, #039, BRT 689
+     TARGET=r00, NOT.D.AND.r00, LOAD.ILR, READ.CONST, #039
                                                 ; can restart at 0, 1, 2, 3
 689: RUN+, BSR 68e                              ; Run. PC <- P
      ABORT-, LOAD.MAR
