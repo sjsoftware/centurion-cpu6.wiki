@@ -4,7 +4,7 @@
 
 Halts the CPU6
 
-The `HLT` instruction will check the current interrupt level. If the interrupt level is zero, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt, or by toggling the `R` or `I` dip switches. If the interrupt level is not zero, then HLT is an illegal instruction and will trigger an [[abort trap]] (at interrupt level 15, this will also halt the CPU6).
+The `HLT` instruction will check the current interrupt level. If the interrupt level is 15, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt, or by toggling the `R` or `I` dip switches. If the interrupt level is zero, then HLT will trigger an [[abort trap]].
 
 ## Bugs
 
@@ -13,7 +13,7 @@ HLT when in Halt state does not appear to process timer interrupts.
 ## Microcode
 
 ```
-500: TARGET=r00, NOT.D, READ.CLR,               ; Read current interrupt level
+500: TARGET=r00, NOT.D, READ.CLR                ; Read current interrupt level (inverted)
      NOT.D.AND.r00, FLAGS, READ.CONST, #0f0     ; mask out low bits
      TARGET=Q, ZERO, WAIT, BRT(ZERO) 7b3        ; finish redundant bus cycle, load Q with zero, branch if current level zero
      Q+1, LOAD.RR, BRT 105                      ; Load result with 1, branch to abort trap
