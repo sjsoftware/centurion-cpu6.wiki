@@ -38,8 +38,8 @@ HLT when in Halt state does not appear to process timer interrupts.
 73a: D.AND.r01, READ.DIP, FLAGS                 ; Recheck dip switches
      TARGET=r03, r03.EQV.r03, BRT(ZERO) 6f7
      BRT 73a
-6f7: TARGET=r04, r04.EQV.r04, READ.CCR, LOAD.SWAP, BSR 1e1
-                                                ; Wait a bit
+6f7: TARGET=r04, r04.EQV.r04, READ.SENSE, LOAD.SWAP, BSR 1e1
+                                                ; Load the sense switches in to swap register. Wait a bit
      r02.AND.r00, LOAD.FLR                      ; R or I is set?
      TARGET=r02, READ.CLR, BRT(!ZERO) 689       ; Run or Interrupt?
      F=r01, TARGET=r00, LOAD.RIR, READ.SWP      ; Interrupt. r00 Interrupt level from dip switches
