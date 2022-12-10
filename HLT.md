@@ -14,8 +14,8 @@ HLT when in Halt state does not appear to process timer interrupts.
 
 ```
 500: TARGET=r00, NOT.D, READ.CLR                ; Read current interrupt level (inverted)
-     NOT.D.AND.r00, FLAGS, READ.CONST, #0f0     ; mask out low bits
-     TARGET=Q, ZERO, WAIT, BRT(ZERO) 7b3        ; finish redundant bus cycle, load Q with zero, branch if current level zero
+     NOT.D.AND.r00, FLAGS, READ.CONST, #0f0     ; mask out low bits, result is zero if level is 15
+     TARGET=Q, ZERO, WAIT, BRT(ZERO) 7b3        ; finish redundant bus cycle, load Q with zero, branch if current level 15
      Q+1, LOAD.RR, BRT 105                      ; Load result with 1, branch to abort trap
 7b3: TARGET=r09, NOT.D, LOAD.RIR, #71e          ; Load register index with e (P)
 
