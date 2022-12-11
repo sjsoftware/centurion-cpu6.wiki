@@ -6,9 +6,13 @@ Halts the CPU6
 
 The `HLT` instruction will check the current interrupt level. If the interrupt level is 15, then the CPU6 enters the Halt state which can be exited with a backplane interrupt or DMA interrupt, or by toggling the `R` or `I` dip switches. If the interrupt level is not 15, then HLT will trigger an [[abort trap]] with value 1.
 
+The 'R' dip switch will continue execution from the instruction following the instruction that caused the Halt state. Resume.
+
+The `I` dip switch will continue execution from the instruction indexed by S at the interrupt level indicated by S1 and S2 switches (0 to 3). Interrupt.
+
 ## Bugs
 
-HLT when in Halt state does not appear to process timer interrupts.
+HLT when in Halt state does not appear to process timer interrupts. It is possibly a bug that the address of the next instruction when using the `I` switch is retrieved from S and not P.
 
 ## Microcode
 
@@ -42,7 +46,7 @@ HLT when in Halt state does not appear to process timer interrupts.
                                                 ; Load the sense switches in to swap register. Wait a bit
      r02.AND.r00, LOAD.FLR                      ; R or I is set?
      TARGET=r02, READ.CLR, BRT(!ZERO) 689       ; Run or Interrupt?
-     F=r01, TARGET=r00, LOAD.RIR, READ.SWP      ; Interrupt. r00 Interrupt level from dip switches
+     F=r01, TARGET=r00, LOAD.RIR, READ.SWP      ; Interrupt. r00 Interrupt level from dip switches. Register index from r01 = a. Possible bug, should be P?
      TARGET=r00, NOT.D.AND.r00, LOAD.ILR, READ.CONST, #039
                                                 ; can restart at 0, 1, 2, 3
 689: RUN+, BSR 68e                              ; Run. PC <- P
