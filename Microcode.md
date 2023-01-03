@@ -116,12 +116,129 @@ Note: polarity on CPU Control signals may be incorrect
  |  |  |     |     |     |     |     |  |     |     |     |                                    5: JSR DMA  - DMA request
  |  |  |     |     |     |     |     |  |     |     |     |                                    6: JSR PE   - Parity error
  |  |  |     |     |     |     |     |  |     |     |     |                                    7: JSR INT  - Interrupt
- |  |  |     |     |     |     |     |  |     |     |     +---------------------------- Constant (7)
+ |  |  |     |     |     |     |     |  |     |     |     +---------------------------- Constant/Sequencer Direct Inputs/Conditional branch control/Condition Code Update (7)
+ |  |  |     |     |     |     |     |  |     |     |                                      Constants: Bits 23-16 inverted on to data path.
+ |  |  |     |     |     |     |     |  |     |     |
+ |  |  |     |     |     |     |     |  |     |     |                                      Sequencer Direct Inputs: If Direct is specified for next sequencer address
+ |  |  |     |     |     |     |     |  |     |     |                                      Conditional branch control: Bits 23-20 control condition, used with bit 33.
+ |  |  |     |     |     |     |     |  |     |     |                                         Address bits 2/3
+ |  |  |     |     |     |     |     |  |     |     |                                         3: COND INT+/COND CCL  - Interrupts enabled/Condition Code Link set
+ |  |  |     |     |     |     |     |  |     |     |                                         7: COND !DIN/COND !INT - DMA Interrupt/Interrupt (branch if not...) (these might get renamed)
+ |  |  |     |     |     |     |     |  |     |     |                                         b: COND !DMA/DMAE      - DMA Request (if not)/DMA Error (these might get renamed)
+ |  |  |     |     |     |     |     |  |     |     |                                         Address bits 0/1
+ |  |  |     |     |     |     |     |  |     |     |                                         c: COND SIGN/COND Z    - Flags Minus (1100 xx10)/Zero (1100 xx01)
+ |  |  |     |     |     |     |     |  |     |     |                                         d: COND HC/COND OVR    - Flags Half Carry (1101 xx10)/Overflow (1101 xx01)
+ |  |  |     |     |     |     |     |  |     |     |                                         e: COND GOOD/COND !BPG - Valid page (1110 xx10)/Write Ok (1110 xx01) (these might get renamed)
+ |  |  |     |     |     |     |     |  |     |     |                                      Condition Code updates
+ |  |  |     |     |     |     |     |  |     |     |                                         Bits 17-16 Zero/Sign (Value/Minus)
+ |  |  |     |     |     |     |     |  |     |     |                                         0: Keep
+ |  |  |     |     |     |     |     |  |     |     |                                         1: ALU flags
+ |  |  |     |     |     |     |     |  |     |     |                                         2: Result Register bits 7/6
+ |  |  |     |     |     |     |     |  |     |     |                                         3: ALU flags (16 bit zero)
+ |  |  |     |     |     |     |     |  |     |     |                                         Bits 20-18 Overflow (Fault)
+ |  |  |     |     |     |     |     |  |     |     |                                         0: Result Register bit 5
+ |  |  |     |     |     |     |     |  |     |     |                                         1: Set
+ |  |  |     |     |     |     |     |  |     |     |                                         2: Keep
+ |  |  |     |     |     |     |     |  |     |     |                                         3: ALU flags
+ |  |  |     |     |     |     |     |  |     |     |                                         4-7: Clear
+ |  |  |     |     |     |     |     |  |     |     |                                         Bits 24-21 Carry (Link)
+ |  |  |     |     |     |     |     |  |     |     |                                         0: Keep
+ |  |  |     |     |     |     |     |  |     |     |                                         2: Invert
+ |  |  |     |     |     |     |     |  |     |     |                                         4: ALU Flags
+ |  |  |     |     |     |     |     |  |     |     |                                         6: Set
+ |  |  |     |     |     |     |     |  |     |     |                                         Odd: Clear
+ |  |  |     |     |     |     |     |  |     |     |
  |  |  |     |     |     |     |     |  |     |     +---------------------------------- Stack control (8)
+ |  |  |     |     |     |     |     |  |     |                                            0: POP
+ |  |  |     |     |     |     |     |  |     |                                            2: PUSH
+ |  |  |     |     |     |     |     |  |     |
  |  |  |     |     |     |     |     |  |     +---------------------------------------- Sequencer control (with bit 54) (9)
+ |  |  |     |     |     |     |     |  |                                                  Complicated. For each of the three sequencers:
+ |  |  |     |     |     |     |     |  |                                                     S: Stack
+ |  |  |     |     |     |     |     |  |                                                     A: Address Register
+ |  |  |     |     |     |     |     |  |                                                     P: PC
+ |  |  |     |     |     |     |     |  |                                                     D: Direct Input
+ |  |  |     |     |     |     |     |  |
  |  |  |     |     |     |     |     |  +---------------------------------------------- Conditional enable (10)
+ |  |  |     |     |     |     |     |                                                     See bits 26-16
+ |  |  |     |     |     |     |     |
  |  |  |     |     |     |     |     +------------------------------------------------- ALU Source and Operation (11)
+ |  |  |     |     |     |     |                                                           Arithmetic operations use carry in
+ |  |  |     |     |     |     |                                                           0: A+Q
+ |  |  |     |     |     |     |                                                           1: A+B
+ |  |  |     |     |     |     |                                                           2: Q+0
+ |  |  |     |     |     |     |                                                           3: B+0
+ |  |  |     |     |     |     |                                                           4: A+0
+ |  |  |     |     |     |     |                                                           5: D+A
+ |  |  |     |     |     |     |                                                           6: D+Q
+ |  |  |     |     |     |     |                                                           7: D+0
+ |  |  |     |     |     |     |                                                           8: Q-A-1
+ |  |  |     |     |     |     |                                                           9: B-A-1
+ |  |  |     |     |     |     |                                                           10: Q-1
+ |  |  |     |     |     |     |                                                           11: B-1
+ |  |  |     |     |     |     |                                                           12: A-1
+ |  |  |     |     |     |     |                                                           13: A-D-1
+ |  |  |     |     |     |     |                                                           14: Q-D-1
+ |  |  |     |     |     |     |                                                           15: -D-1
+ |  |  |     |     |     |     |                                                           16: A-Q-1
+ |  |  |     |     |     |     |                                                           17: A-B-1
+ |  |  |     |     |     |     |                                                           18: -Q-1
+ |  |  |     |     |     |     |                                                           19: -B-1
+ |  |  |     |     |     |     |                                                           20: -A-1
+ |  |  |     |     |     |     |                                                           21: D-A-1
+ |  |  |     |     |     |     |                                                           22: D-Q-1
+ |  |  |     |     |     |     |                                                           23: D-1
+ |  |  |     |     |     |     |                                                           24: A.OR.Q
+ |  |  |     |     |     |     |                                                           25: A.OR.B
+ |  |  |     |     |     |     |                                                           26: Q
+ |  |  |     |     |     |     |                                                           27: B
+ |  |  |     |     |     |     |                                                           28: A
+ |  |  |     |     |     |     |                                                           29: D.OR.A
+ |  |  |     |     |     |     |                                                           30: D.OR.Q
+ |  |  |     |     |     |     |                                                           31: D
+ |  |  |     |     |     |     |                                                           32: A.AND.Q
+ |  |  |     |     |     |     |                                                           33: A.AND.B
+ |  |  |     |     |     |     |                                                           34: ZERO
+ |  |  |     |     |     |     |                                                           35: ZERO
+ |  |  |     |     |     |     |                                                           36: ZERO
+ |  |  |     |     |     |     |                                                           37: D.AND.A
+ |  |  |     |     |     |     |                                                           38: D.AND.Q
+ |  |  |     |     |     |     |                                                           39: ZERO
+ |  |  |     |     |     |     |                                                           40: NOT.A.AND.Q
+ |  |  |     |     |     |     |                                                           41: NOT.A.AND.B
+ |  |  |     |     |     |     |                                                           42: Q
+ |  |  |     |     |     |     |                                                           43: B
+ |  |  |     |     |     |     |                                                           44: A
+ |  |  |     |     |     |     |                                                           45: NOT.D.AND.A
+ |  |  |     |     |     |     |                                                           46: NOT.D.AND.Q
+ |  |  |     |     |     |     |                                                           47: ZERO
+ |  |  |     |     |     |     |                                                           48: A.XOR.Q
+ |  |  |     |     |     |     |                                                           49: A.XOR.B
+ |  |  |     |     |     |     |                                                           50: Q
+ |  |  |     |     |     |     |                                                           51: B
+ |  |  |     |     |     |     |                                                           52: A
+ |  |  |     |     |     |     |                                                           53: D.XOR.A
+ |  |  |     |     |     |     |                                                           54: D.XOR.Q
+ |  |  |     |     |     |     |                                                           55: D
+ |  |  |     |     |     |     |                                                           56: A.EQV.Q
+ |  |  |     |     |     |     |                                                           57: A.EQV.B
+ |  |  |     |     |     |     |                                                           58: NOT.Q
+ |  |  |     |     |     |     |                                                           59: NOT.B
+ |  |  |     |     |     |     |                                                           60: NOT.A
+ |  |  |     |     |     |     |                                                           61: D.EQV.A
+ |  |  |     |     |     |     |                                                           62: D.EQV.Q
+ |  |  |     |     |     |     |                                                           63: NOT.D
+ |  |  |     |     |     |     |
  |  |  |     |     |     |     +------------------------------------------------------- ALU Destination (12)
+ |  |  |     |     |     |                                                                 0: Q
+ |  |  |     |     |     |                                                                 1: PASS (no storage)
+ |  |  |     |     |     |                                                                 2: RAMA (store in B register, F=A)
+ |  |  |     |     |     |                                                                 3: RAM  (store in B register)
+ |  |  |     |     |     |                                                                 4: RSHQ (store right shifted, right shift Q)
+ |  |  |     |     |     |                                                                 5: RSH  (store right shifted)
+ |  |  |     |     |     |                                                                 6: LSHQ (store left shifted, left shift Q)
+ |  |  |     |     |     |                                                                 7: LSH  (store left shifted)
+ |  |  |     |     |     |
  |  |  |     |     |     +------------------------------------------------------------- ALU B Register Select (13)
  |  |  |     |     +------------------------------------------------------------------- ALU A Register Select (14)
  |  |  |     +------------------------------------------------------------------------- Shift/Carry input control (15)
@@ -292,14 +409,14 @@ The conditional branches in the microcode are controlled by two multiplexers whi
 
 Most of the conditional branches are one way (only one bit of the multiplexer output is relevant), but there are approximately five microcode locations where there is a multiway branch.
 
-| Bits 8-5 (mux selectors) | OR 0 | OR 1 | OR 2 | OR 3 |
+| Bits 7-4 (mux selectors) | OR 0 | OR 1 | OR 2 | OR 3 |
 |----------|------|------|------|------|
 | 3 | 0    | 0    | Interrupts enabled | Link Condition Code |
 | 7 | 0    | 0    | Halt? | Interrupt Request |
 | b | 0    | 0    | DMA? | DMA? |
 | c | Minus from flags | Zero from flags | 0 | 0 |
 | d | Half carry from flags | Overflow from flags | 0 | 0 |
-| e | Page table entry bit 8 zero | Valid Page | 0 | 0 |
+| e | Page table entry bit 8 one | Valid Page | 0 | 0 |
 
 
 ### Microcode conditional subroutine calls
