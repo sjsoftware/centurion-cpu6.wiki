@@ -71,7 +71,7 @@ Note: polarity on CPU Control signals may be incorrect
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                 1: DMA.RESET
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                 2: CPU control 1 (B Register Select)
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                     0/1: M13.0-/+     - unknown DMA control
- |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                     2/3: M13.1-/+      - unknown DMA control
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                     2/3: M13.1-/+     - unknown DMA control
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                     4/5: TIMER-/+     - timer enable/disable
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                     6/7: PROM-/+      - instruction decode PROM disable (not used?)
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                     8/9: RUN-/+       - run/halt light control
@@ -93,8 +93,29 @@ Note: polarity on CPU Control signals may be incorrect
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |                 7: LOAD.DBR           - load AM2907 transmit registers
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     |
  |  |  |     |     |     |     |     |  |     |     |     |  |     |     +------------- Control (4)
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       1: BUS.RD             - Initiate a bus read cycle
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       2: BUS.WT             - Initiate a bus write cycle
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       3: LOAD.AHI           - load the high byte of the address register
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       4: INC.WAR            - increment the work address register
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       5: INC.MAR            - increment the machine address register (PC)
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       6: PROME              - enable the PROM for initial instruction decoding
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |                       7: LOAD.SWP           - load the swap register
+ |  |  |     |     |     |     |     |  |     |     |     |  |     |
  |  |  |     |     |     |     |     |  |     |     |     |  |     +------------------- Control (5)
+ |  |  |     |     |     |     |     |  |     |     |     |  |                             1: BUS.ABT            - abort the current bus operation
+ |  |  |     |     |     |     |     |  |     |     |     |  |                             2: LOAD.FLR           - load ALU flags register
+ |  |  |     |     |     |     |     |  |     |     |     |  |                             3: BUS.WAIT           - wait for bus operation to complete
+ |  |  |     |     |     |     |     |  |     |     |     |  |
  |  |  |     |     |     |     |     |  |     |     |     |  +------------------------- Conditional JSR (6)
+ |  |  |     |     |     |     |     |  |     |     |     |                                1: JSR - used with bits 2-0 of Constant field for conditional subroutine branch (microcode interrupt)
+ |  |  |     |     |     |     |     |  |     |     |     |                                    0: JSR BUSY - DMA operation busy
+ |  |  |     |     |     |     |     |  |     |     |     |                                    1: JSR EVEN - both nibbles of register index are even
+ |  |  |     |     |     |     |     |  |     |     |     |                                    2: JSR ODD  - low bit of register index is set
+ |  |  |     |     |     |     |     |  |     |     |     |                                    3: JSR BADR - bad read address
+ |  |  |     |     |     |     |     |  |     |     |     |                                    4: JSR BADW - bad write address
+ |  |  |     |     |     |     |     |  |     |     |     |                                    5: JSR DMA  - DMA request
+ |  |  |     |     |     |     |     |  |     |     |     |                                    6: JSR PE   - Parity error
+ |  |  |     |     |     |     |     |  |     |     |     |                                    7: JSR INT  - Interrupt
  |  |  |     |     |     |     |     |  |     |     |     +---------------------------- Constant (7)
  |  |  |     |     |     |     |     |  |     |     +---------------------------------- Stack control (8)
  |  |  |     |     |     |     |     |  |     +---------------------------------------- Sequencer control (with bit 54) (9)
