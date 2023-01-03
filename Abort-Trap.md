@@ -7,7 +7,7 @@ There are xx abort conditions
 | Condition | Description |
 | --------- | ----------- |
 | 0         | Illegal Instruction |
-| 1         | HLT at interrupt level > 0 |
+| 1         | HLT at interrupt level < 15 |
 | 2         | Bad memory write           |
 | 3         | Bad memory read            |
 | 4         | Parity error               |
