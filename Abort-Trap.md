@@ -21,7 +21,7 @@ I think at some point this goes into interrupt handling code
     0     CRY0 r00 r02 RAM  NOT.D                 P P P      0f0 f0 (0f)                                       LOAD.RIR READ.CONST  (105) r02 <- f0; RIR <- r02   ;* A level 15
     0     CRY0 r02 r00 Q    D.AND.A               D D D      2f0 f0 (0f)                                                READ.MSR    (106) Q <- r02 & MSR          ;* interrupt level
     0     CRY0 r02 r07 PASS A.XOR.Q               P P P      000 00 (ff)          LOAD.FLR          DIR+                READ.SWP    (2f0) r02 ^ Q                 ;* level 15...
-    0 RLO CRY0 r00 r00 PASS A+Q         COND Z    P P D      0cd cd (32)                            WRITE.RF            READ.SWP    (2f1) RF (low) <- RR; BRT (zero) 2ff    ;* branch if level 15 - write AL level 0
+    0 RLO CRY0 r00 r00 PASS A+Q         COND Z    P P D      0cd cd (32)                            WRITE.RF            READ.SWP    (2f1) RF (low) <- RR; BRT (zero) 2ff    ;* branch if level 15 - write AL level 15
     0     CRY0 r02 r15 RAM  A                     D D D      780 80 (7f)                                                READ.SWP    (2fd) r15 <- r02
     0     CRY0 r00 r15 PASS ZERO                  D D D      715 15 (ea)          LOAD.FLR          LOAD.ALO            READ.SWP    (780) ZERO                    ;* Maybe a bug and meant to be M13 enable, should be IACK+ from context maybe
 
