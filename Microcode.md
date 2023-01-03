@@ -41,7 +41,7 @@ Bit 55 is MSB.
 
 ## Disassembled microcode word format
 
-Note: polarity may be incorrect
+Note: polarity on CPU Control signals may be incorrect
 
 ```
 55 54 53 52-51 50-47 46-43 42-40 39-34 33 32-29 28-27 26-16 15 14-13 12-10 9-7 6-4 3-0
@@ -111,7 +111,7 @@ Note: polarity may be incorrect
 
 ### Register File access
 
-The register file is a 256 x 8 SRAM block for 16 levels of 8 word or 16 byte registers. The register file has a pipeline register which is refreshed every cycle from the value in the Register Index combined with the low byte control and the interrupt level control.
+The register file is a 256 x 8 SRAM block for 16 levels of 8 word or 16 byte registers. The register file has a pipeline register which is refreshed every cycle from the register file using the Register Index address combined with the low byte control and the interrupt level control.
 
 
 **E7 74LS138**
