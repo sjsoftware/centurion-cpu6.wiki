@@ -8,8 +8,11 @@ There are xx abort conditions
 | --------- | ----------- |
 | 0         | Illegal Instruction |
 | 1         | HLT at interrupt level > 0 |
-| 2         |                            |
-|           | to be documented           |
+| 2         | Bad memory write           |
+| 3         | Bad memory read            |
+| 4         | Parity error               |
+| 5         | Multibyte/bignum overflow  |
+
 
 The abort trap will execute the interrupt handler for interrupt level 15. If the interrupt level is already 15, then the CPU6 will enter the Halt state. The Halt state can be recovered by use of the dip switches (needs to be confirmed).
 
