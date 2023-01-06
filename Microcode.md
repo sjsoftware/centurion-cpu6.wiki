@@ -167,7 +167,7 @@ Note: polarity on CPU Control signals may be incorrect
  |  |  |     |     |     |     |     |                                                     See bits 26-16
  |  |  |     |     |     |     |     |
  |  |  |     |     |     |     |     +------------------------------------------------- ALU Source and Operation (11)
- |  |  |     |     |     |     |                                                           Arithmetic operations use carry in
+ |  |  |     |     |     |     |                                                           Arithmetic operations use carry in.
  |  |  |     |     |     |     |                                                           0: A+Q
  |  |  |     |     |     |     |                                                           1: A+B
  |  |  |     |     |     |     |                                                           2: Q+0
@@ -263,10 +263,10 @@ Note: polarity on CPU Control signals may be incorrect
  |  |  |                                                                                   3: 1
  |  |  |
  |  |  |                                                                                   Right Shift (input to RAM7)
- |  |  |                                                                                   0: ALU sign
- |  |  |                                                                                   1: Flags carry
- |  |  |                                                                                   2: Q0
- |  |  |                                                                                   3: ALU carry out
+ |  |  |                                                                                   0: RSAS ALU sign
+ |  |  |                                                                                   1: RSFC Flags carry
+ |  |  |                                                                                   2: RSQ0 Q0
+ |  |  |                                                                                   3: RSQC ALU carry out
  |  |  |
  |  |  +------------------------------------------------------------------------------- Low byte for register file access (16)
  |  |                                                                                      1: RLO - low byte of 16 bit register access
