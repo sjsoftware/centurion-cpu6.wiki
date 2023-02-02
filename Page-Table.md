@@ -25,7 +25,7 @@ Addressing modes:
 
 0 is direct, the address of the data is the operand
 1 is indexed displacement (complicated)
-2 is indexed, the address of the data is in a register in the high nibble
+2 is indexed, the address of the data is in a register in the high and/or low nibble
 3 is literal or immediate, the data is stored in the bytes following the instruction.
 
 Mode 1:
