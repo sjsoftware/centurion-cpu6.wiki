@@ -3,10 +3,10 @@
 These instructions operate on variable byte length values.
 
 ```
-| Byte 1       | Byte 2           | Byte 3            | Byte 4 - n | Byte 4 + n + 1 - m |
-|--------------|------------------|-------------------|------------|--------------------|
-|      |       | 7654 | 3 2 | 1 0 | 7 6 5 4 | 3 2 1 0 |            |                    |
-|   4      6   |   S     M     N  | len1    | len2    | Op1 (src)  | Op2 (dest)         |
+| Byte 1       | Byte 2           | Byte 3            | Byte 4 - n | Byte n + 1 - m |
+|--------------|------------------|-------------------|------------|----------------|
+|      |       | 7654 | 3 2 | 1 0 | 7 6 5 4 | 3 2 1 0 |            |                |
+|   4      6   |   S     M     N  | len1    | len2    | Op1 (src)  | Op2 (dest)     |
 ```
 
 * S = Instruction Selector (0-9 are legal)
