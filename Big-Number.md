@@ -15,7 +15,7 @@ These instructions operate on variable byte length values.
 * len1 = length of operand 1 in bytes - 1, 0 is operand length 1, 1 is operand length 2 etc
 * len2 = length of operand 2 in bytes - 1, as for operand 1. 
 
-There are 9 instructions.
+There are 10 instructions.
 
 | Selector | Opcode  | Description |
 |----------|---------|-------------|
