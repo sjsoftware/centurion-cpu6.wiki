@@ -1,8 +1,17 @@
 # Memory Block Instructions
 
-There are 9 Memory Block instructions. They are of the form
+There are 9 Memory Block instructions.
 
-`47 ssssmmnn` where `ssss` is a 4 bit selector and `mm` and `nn` are two bit addressing mode selectors
+```
+| Byte 1       | Byte 2           | Byte 4 -  |
+|--------------|------------------|-----------|
+|      |       | 7654 | 3 2 | 1 0 |           |
+|   4      6   |   S     M     N  | Operands  |
+```
+
+* S = Instruction Selector (0-9 are legal)
+* M = [[Extended Addressing]] mode for first block operand
+* N = [[Extended Addressing]] mode for second block operand
 
 | Selector | Opcode  | 1st Operand |2nd Operand | 3rd Operand | 4th Operand | Description |
 |----------|---------|-------------|------------|-------------|-------------|-------------|
