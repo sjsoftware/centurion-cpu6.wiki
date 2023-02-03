@@ -10,10 +10,10 @@ These instructions operate on variable byte length values.
 ```
 
 * S = Instruction Selector (0-9 are legal)
-* M = [[Extended Addressing]] mode for operand 1 (0-3), data size = 1
-* N = [[Extended Addressing]] mode for operand 2 (0-2), data size unknown (depends on operand 1)
-* len1 = length of operand 1 in bytes, 0 is operand length 1, 1 is operand length 2 etc
-* len2 = length of operand 2 in bytes, as for operand 1. 
+* M = [[Extended Addressing]] mode for operand 1 (0-3)
+* N = [[Extended Addressing]] mode for operand 2 (0-3)
+* len1 = length of operand 1 in bytes - 1, 0 is operand length 1, 1 is operand length 2 etc
+* len2 = length of operand 2 in bytes - 1, as for operand 1. 
 
 There are 9 instructions.
 
