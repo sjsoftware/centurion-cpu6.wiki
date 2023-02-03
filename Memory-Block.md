@@ -1,6 +1,6 @@
 # Memory Block Instructions
 
-There are 9 Memory Block instructions.
+There are 10 Memory Block instructions.
 
 ```
 | Byte 1       | Byte 2           | Byte 4 -  |
@@ -11,7 +11,11 @@ There are 9 Memory Block instructions.
 
 * S = Instruction Selector (0-9 are legal)
 * M = [[Extended Addressing]] mode for first block operand
-* N = [[Extended Addressing]] mode for second block operand
+* N = [[Extended Addressing]] mode for second block operand'
+
+## 47 and 67 differences
+
+The `67` variants of the instructions pass the length/terminator operands in AH and AL. AH holds the terminator, AL holds the length. **TODO: Confirm this for all the instructions**
 
 | Selector | Opcode  | 1st Operand |2nd Operand | 3rd Operand | 4th Operand | Description |
 |----------|---------|-------------|------------|-------------|-------------|-------------|
