@@ -11,8 +11,8 @@ Odd registers indicate register to address. The equivalent even register is used
 |  D   6  | dr   sr | literal/address high byte | literal/address low byte |
 ```
 
-* dr= Destination Register
-* sr= Source Register
+* dr = Destination Register
+* sr = Source Register
 
 **NOTE: SR and DR are opposite to 5x instructions**
 
