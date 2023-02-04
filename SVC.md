@@ -13,14 +13,14 @@ See also [[RSV]]
 
 ```
 arg = *PC++
+savex = X
 X = PC
 context (high) = CLR (there are some machine state bits in low nibble)
 context (low) = CCR | ISR >> 4 (map bits are in high nibble of ISR)
-saves = S
 *--S = context(low)
 *--S = context(high)
-*--S = saves(low)
-*--S = saves(high)
+*--S = savex(low)
+*--S = savex(high)
 *--S = arg
 PC = 0100
 ISR &= 0xf (keep DMA map and set user map to zero)
