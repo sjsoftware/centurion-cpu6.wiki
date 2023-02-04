@@ -32,7 +32,7 @@ if (type == 0) {
 		*dest++ = *src++
 	}
 	chk += *src++
-	set F from chk
+	set F if chk <> 0
 	Z = src
 	return
 }
@@ -49,8 +49,8 @@ if (type == 1 || type == -1) {
 		dest = base + addr
 		fixup(high) = *dest(high)
 		fixup(low) |= *dest(low)
+		op = type
 		do {
-			op = type
 			if (op == 0) {
 				*dest(high) = fixup(high)
 				*dest(low)  = fixup(high)
