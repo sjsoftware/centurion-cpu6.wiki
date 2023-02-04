@@ -23,6 +23,7 @@ context (low) = CCR | ISR >> 4 (map bits are in high nibble of ISR)
 *--S = savex(high)
 *--S = arg
 PC = 0100
+MAP = 0
 ISR &= 0xf (keep DMA map and set user map to zero)
 ```
 
