@@ -48,7 +48,7 @@ if (type == 1 || type == -1) {
 		addr(low) = *src++
 		dest = base + addr
 		fixup(high) = *dest(high)
-		fixup(low) |= *dest(low)
+		fixup(low) = *dest(low)
 		op = type
 		do {
 			if (op == 0) {
