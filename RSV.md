@@ -16,6 +16,7 @@ Note that `S` must be pointing to a page from the user process mapped into the O
 ```
 P = PC
 S++ (skip SVC operand)
+PC <- X
 X(high) = *S++
 X(low)  = *S++
 level   = *S++
