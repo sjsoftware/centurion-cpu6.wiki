@@ -22,14 +22,14 @@ MAP <- r03
 ## Microcode
 
 ```
-50a RAM(r09) NOT.D NEXT(DDD) SEQ(43e) CONST(!3e) LOAD.RIR READ.CONST ; (50a) r09 <- 3e, RIR <- 3e (P)
-    PASS D NEXT(DDD) SEQ(20c) LOAD.RR READ.ALO                       ; (43e) RR <- ALO
-    I RLO RAM(r00) D NEXT(PPP) WRITE.RF READ.AHI                     ; (20c) RF <- RR, r00 <- AHI, write P register low byte
-    PASS D.XOR.A(r00) NEXT(PPP) CONST(!0f) LOAD.RR READ.CONST        ; (20d) RR <- r00 ^ f0 (invert high nibble)
-    I RSAS RSH(r00) A(r06) NEXT(PPP) BUS.WAIT WRITE.RF          ; (20e) RF <- RR, r00 <- A >> 1, write P register high byte
-    RSAS RSH(r00) A(r06) NEXT(DDD) SEQ(26b) 6b (94)                                                READ.SWP    (20f) r00 >>= 1
+50a            r00 r09 RAM  NOT.D                 D D D      43e 3e (c1)                                       LOAD.RIR READ.CONST  (50a) RIR <- 3e ;* P
+               r00 r00 PASS D                     D D D      20c 0c (f3)                                       LOAD.RR  READ.ALO    (43e) RR <- ALO
+    I RLO      r00 r00 RAM  D                     P P P      000 00 (ff)                            WRITE.RF            READ.AHI    (20c) RF <- RR; r00 <- AHI
+               r00 r00 PASS D.XOR.A               P P P      00f 0f (f0)                                       LOAD.RR  READ.CONST  (20d) RR <- r00 ^ f0
+    I     RSAS r06 r00 RSH  A                     P P P      000 00 (ff)          BUS.WAIT          WRITE.RF            READ.SWP    (20e) RF <- RR; r00 <- A >> 1
+          RSAS r00 r00 RSH  A                     D D D      26b 6b (94)                                                READ.SWP    (20f) r00 >>= 1
           RSAS r00 r00 RSH  A                     P P P      785 85 (7a) JSR DMA                                        READ.SWP    (26b) r00 >>= 1
-          RSHS r00 r00 RSH  NOT.D.AND.A           P P P      01e 1e (e1)                                                READ.CONST  (26c) r00 <- (r00 & 1e) >> 1 ;* r00 has map/trap on fault flag in low nibble
+          RSAS r00 r00 RSH  NOT.D.AND.A           P P P      01e 1e (e1)                                                READ.CONST  (26c) r00 <- (r00 & 1e) >> 1 ;* r00 has map/trap on fault flag in low nibble
           CRY0 r09 r09 PASS A+B                   D D D      278 78 (87)                                       LOAD.RIR READ.SWP    (26d) RIR <- r09 << 2        ;* C
                r00 r01 RAM  NOT.D                 P P P      0f0 f0 (0f)                                                READ.CONST  (278) r01 <- f0
                r00 r02 RAM  NOT.D.AND.A           D D D      28d 8d (72)                                                READ.CCR    (279) r02 <- CCR & r00       ;* CCR
