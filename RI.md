@@ -12,7 +12,7 @@ P <- PC
 r00 <- r06 >> 4 (map + abort on overflow)
 r02 <- CCR
 RR <- r02 | r00
-C(low byte) <- RR; ILR <- C (high byte/nibble) - we are now at previous interrupt level
+C(low byte) <- RR; CLR <- C (high byte/nibble) - we are now at previous interrupt level
 r03 <- C (low byte); RR <- C(low byte); SWP <- C(low byte)
 CCR <- RR
 r06(high nibble) <- C(low byte/nibble)
