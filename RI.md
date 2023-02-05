@@ -16,7 +16,7 @@ C(low byte) <- RR; ILR <- C (high byte/nibble) - we are now at previous interrup
 r03 <- C (low byte); RR <- C(low byte); SWP <- C(low byte)
 CCR <- RR
 r06(high nibble) <- C(low byte/nibble)
-MAR <- P
+PC <- P
 MAP <- r03
 ```
 ## Microcode
