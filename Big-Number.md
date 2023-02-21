@@ -3,16 +3,16 @@
 These instructions operate on variable byte length values.
 
 ```
-| Byte 1       | Byte 2           | Byte 3            | Byte 4 - n | Byte n + 1 - m |
-|--------------|------------------|-------------------|------------|----------------|
-|      |       | 7654 | 3 2 | 1 0 | 7 6 5 4 | 3 2 1 0 |            |                |
-|   4      6   |   S     M     N  | len1    | len2    | Op1 (src)  | Op2 (dest)     |
+| Byte 1       | Byte 2            | Byte 3           | Byte 4 - n | Byte n + 1 - m |
+|--------------|-------------------|------------------|------------|----------------|
+|      |       | 7 6 5 4 | 3 2 1 0 | 7654 | 3 2 | 1 0 |            |                | 
+|   4      6   | len1    | len2    |   S     M     N  | Op1 (src)  | Op2 (dest)     |
 ```
 
 * S = Instruction Selector (0-9 are legal)
 * M = [[Extended Addressing]] mode for operand 1 (0-3)
 * N = [[Extended Addressing]] mode for operand 2 (0-3)
-* len1 = length of operand 1 in bytes - 1, 0 is operand length 1, 1 is operand length 2 etc
+* len1 = length of operand 1 in bytes - 1, 0 is operand length 1, 1 is operand length 2 etc.
 * len2 = length of operand 2 in bytes - 1, as for operand 1. 
 
 There are 10 instructions.
