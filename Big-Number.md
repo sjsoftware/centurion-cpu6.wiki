@@ -3,7 +3,7 @@
 These instructions operate on variable byte length values.
 
 ```
-| Byte 1       | Byte 2            | Byte 3           | Byte 4 - n | Byte n + 1 - m |
+| Byte 1       | Byte 2            | Byte 3           | Byte 4 - x | Byte x + 1 - y |
 |--------------|-------------------|------------------|------------|----------------|
 |      |       | 7 6 5 4 | 3 2 1 0 | 7654 | 3 2 | 1 0 |            |                | 
 |   4      6   | len1    | len2    |   S     M     N  | Op1 (src)  | Op2 (dest)     |
