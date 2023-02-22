@@ -26,5 +26,5 @@ D <- addr(S)
 
 E1/E2 - even/even
 
-D <- SRC
+D <- S
 
