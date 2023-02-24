@@ -1,4 +1,4 @@
-# SRR - Shift Register Right
+# SRR - Shift Right Register
 
 Single register instruction
 ```
