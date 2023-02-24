@@ -30,8 +30,14 @@ There are 10 instructions.
 | 8        | [[CTB]] | Base string to Big number. Base can be from 2 to 17. Operand 1 is src, Operand 2 is destination. Base in length field of Operand 1 (field holds Base - 2). Operand 1 length is provided in AL |
 | 9        | [[CFB]] | Big number to Base string. Base can be from 2 to 17. Operand 1 is destination, Operand 2 is source. Base is length field of Operand 1 (field holds Base - 2). Operand 1 length is provided in AL. BL provides padding byte. AW holds address of result following operation. Result is formatted, `@` in destination will be replaced by result. `#` in destination is padding marker, result will be zero filled until marker, from marker on result will be filled with padding byte. Other bytes in destination are left as is. |
 
-### CTB and CVB Length Byte
+### CTB and CFB Length Byte
+
 ```
-TODO, but the nibble which would be the length of the string operand is the base from 2 to 17.
-The length of the string operand is passed in AL and can be 0 to 255 for length 1 to 256.
+| Byte 2            |
+|-------------------|
+| 7 6 5 4 | 3 2 1 0 |
+| Base    | len2    |
 ```
+* Base holds the conversion base - 2. i.e., Base 2 is stored as zero, Base 17 (!) is stored as F
+* len2 is the length of operand 2 in bytes, minus 1. For CTB, this is the destination. For CFB, this is the source
+* The length of operand 1 is passed in AL, minus 1. For CTB, this is the source string. For CFB, this is the destination string.
