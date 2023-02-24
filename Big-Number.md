@@ -24,9 +24,9 @@ There are 10 instructions.
 | 2        | [[C]]   | Set flags based on subtraction Dest - Src |
 | 3        | [[ZAD]] | Assigns a big number. Dest = Src (0 + Src, Zero Add)|
 | 4        | [[ZSU]] | Negates a big number. Dest = -Src (0 - Src, Zero Subtract)|
-| 5        | [[M]]   | Multiplies two big numbers (signed). Zero results where one operand is negative are unreliable |
-| 6        | [[D]]   | Divides two big numbers (signed). Remainder is not stored|
-| 7        | [[DRM]] | Divides two big numbers (signed). Remainder is written to address pointed to by A. Link flag is set for zero remainder |
+| 5        | [[M]]   | Multiplies two big numbers (signed). Dest = Dest x Src. Zero results where one operand is negative are unreliable |
+| 6        | [[D]]   | Divides two big numbers (signed) using a non-restoring binary division algorithm. Dest = Dest / Src. Remainder is not stored|
+| 7        | [[DRM]] | Divides two big numbers (signed). Dest = Dest / Src. Remainder is written to address pointed to by A. Link flag is set for zero remainder |
 | 8        | [[CTB]] | Base string to Big number. Base can be from 2 to 17. (TODO - describe how base is provided and operand order - similar to CFB) |
 | 9        | [[CFB]] | Big number to Base string. Base can be from 2 to 17. Operand 1 is destination, Operand 2 is source. Base is length field of Operand 1 (field holds Base - 2). Operand 1 length is provided in AL. BL provides padding byte. AW holds address of result following operation. Result is formatted, `@` in destination will be replaced by result. `#` in destination is padding marker, result will be zero filled until marker, from marker on result will be filled with padding byte. Other bytes in destination are left as is. |
 
