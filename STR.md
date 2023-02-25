@@ -16,10 +16,10 @@ Odd registers indicate register to address. The equivalent even register is used
 
 **NOTE: SR and DR are opposite to 5x instructions**
 
-| sr    | dr     | Meaning |
+| dr    | sr     | Meaning |
 |-------|--------|---------|
 | Even  | Even   | Register to Register |
-| Even  | Odd    | Register to literal word following instruction |
-| Odd   | Even   | Register to address word following instruction |
+| Odd   | Even   | Register to literal word following instruction |
+| Even  | Odd    | Register to address word following instruction |
 | Odd   | Odd    | Register to (dr + address word following instruction) |
 
