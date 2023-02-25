@@ -14,7 +14,7 @@ Odd registers indicate register to address. The equivalent even register is used
 * dr = Destination Register
 * sr = Source Register
 
-**NOTE: SR and DR are opposite to 5x instructions**
+**NOTE: sr and dr are opposite to 5x instructions, possibly because this is an opposite instruction to XFR**
 
 | dr    | sr     | Meaning |
 |-------|--------|---------|
@@ -22,4 +22,3 @@ Odd registers indicate register to address. The equivalent even register is used
 | Odd   | Even   | Register to literal word following instruction |
 | Even  | Odd    | Register to address word following instruction |
 | Odd   | Odd    | Register to (dr + address word following instruction) |
-
