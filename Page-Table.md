@@ -68,8 +68,7 @@ Odd registers are illegal
 ```
 Operand 1
 
-| 765       | 43210 |
-| Map Index   Count |
+| 76543       | 210 |
+| Count - 1   | Map |
 
-Count is off by one - a count of zero indicates 1, 31 indicates 32
 ```
