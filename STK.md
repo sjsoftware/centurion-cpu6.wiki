@@ -12,6 +12,8 @@ Registers are pushed from last (highest) to first.
 
 If the stack pointer is pushed, it is the stack pointer before the operation starts.
 
+Note that the assembler will only allow an even register (or register pair) as valid syntax for this instruction.
+
 ## Bugs
 
 This operation can overflow and wrap to push P following A.
