@@ -18,7 +18,7 @@ BL is ANDed with first byte of string. (e.g., mask out high bit on string)
 BH is ANDed with the byte at the destination address plus the result. If this is zero, and there's still bytes left, repeat by ANDing BL with the next byte of source. (e.g., mask for character type)
 If there's no bytes left set fault.
 If the AND of BH and destination is non-zero set BL to the result of the destination AND and AL to the remaining length.
-X and Y are set to the table entry address and address in string
+Y and Z (might be Z and Y) are set to the table entry address and address in string
 
 This is finding the first occurrence of a character type in a string.
 
