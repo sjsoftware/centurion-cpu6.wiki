@@ -6,7 +6,7 @@ The [[SVC]] instruction will jump to address `0100` at map index 0, which is the
 
 The current map index is stored in the AM2901 register 6, along with the map index for DMA.
 
-There are five Page Table instructions in the CPU6 assembler, but there are six instructions implemented in the CPU6 ISA.
+There are five Page Table instructions in the CPU6 assembler.
 
 ## Instruction format
 
