@@ -63,7 +63,6 @@ Odd registers are illegal
 | 2    | [[LSM]] | Low 3 bits: page table map. High 5 bits: Page table index | Address | Load Single Map - Write Page File 1 entry from Operand 2 address|
 | 3    | [[SSM]] | Low 3 bits: page table map. High 5 bits: Page table index | Address | Store Single Map - Read 1 entry to Operand 2 address. |
 | 4    | [[FLM]] | Low 3 bits: page table map. High 5 bits: Page table index | Address | Fill Map. Writes `32-index` entries from Operand 2 address|
-| 5    | [[U2E5]] | Low 3 bits: page table map. High 5 bits: Page table index | Address | No assembler mnemonic.  Reads `32-index` entries to Operand 2 address. |
 
 ```
 Operand 1
